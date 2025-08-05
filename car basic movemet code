@@ -1,0 +1,115 @@
+#define ENA 5
+#define ENB 6
+#define IN1 7
+#define IN2 8
+#define IN3 9
+#define IN4 11
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 255);
+}
+void loop() {
+  forwardAccelerate();
+  delay(2000);
+  stopCar();
+  delay(500);
+  backward();
+  delay(2000);
+  backwardDecelerate();
+  stopCar();
+  delay(500);
+  turnLeft();
+  delay(500);  
+  stopCar();
+  delay(500);
+  forward();
+  delay(1000); 
+  stopCar();
+  delay(500);
+  backward();
+  delay(1000);  
+  stopCar();
+  delay(500);
+  turnRight();
+  delay(500);  
+  stopCar();
+  delay(2000);
+  forward();
+  delay(1000); 
+  stopCar();
+  delay(500);
+  backward();
+  delay(1000); 
+  stopCar();
+  delay(500);  
+}
+void forward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 255);
+}
+void backward() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 255);
+}
+void turnLeft() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 255);
+}
+void turnRight() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 255);
+}
+void stopCar() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+}
+void forwardAccelerate() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  for (int speed = 0; speed <= 255; speed += 25) {
+    analogWrite(ENA, speed);
+    analogWrite(ENB, speed);
+    delay(100);
+  }
+}
+void backwardDecelerate() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  for (int speed = 255; speed >= 0; speed -= 25) {
+    analogWrite(ENA, speed);
+    
+
+analogWrite(ENB, speed);
+    delay(100);
+  }
+}
